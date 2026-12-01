@@ -1,14 +1,14 @@
-import { useState } from 'react';
+import { useContext, useState } from "react";
 
-export default function LoginForm({ login }) {
+export default function LoginForm() {
   // Estado local: lo que se teclea no le interesa a nadie más
-  const [name, setName] = useState('');
-  const [role, setRole] = useState('alumno');
-  const [group, setGroup] = useState('1.º DAW');
-
+  const [name, setName] = useState("");
+  const [role, setRole] = useState("alumno");
+  const [group, setGroup] = useState("1.º DAW");
+  const { login } = useContext(AudioContext);
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (name.trim() === '') return;
+    if (name.trim() === "") return;
     login(name.trim(), role, group);
   };
 
@@ -30,7 +30,11 @@ export default function LoginForm({ login }) {
 
       <label className="field">
         <span className="field__label">Rol</span>
-        <select className="field__input" value={role} onChange={(e) => setRole(e.target.value)}>
+        <select
+          className="field__input"
+          value={role}
+          onChange={(e) => setRole(e.target.value)}
+        >
           <option value="alumno">Alumno/a</option>
           <option value="profesor">Profesor/a</option>
         </select>
@@ -38,13 +42,21 @@ export default function LoginForm({ login }) {
 
       <label className="field">
         <span className="field__label">Grupo</span>
-        <select className="field__input" value={group} onChange={(e) => setGroup(e.target.value)}>
+        <select
+          className="field__input"
+          value={group}
+          onChange={(e) => setGroup(e.target.value)}
+        >
           <option value="1.º DAW">1.º DAW</option>
           <option value="2.º DAW">2.º DAW</option>
         </select>
       </label>
 
-      <button className="btn btn--primary" type="submit" disabled={name.trim() === ''}>
+      <button
+        className="btn btn--primary"
+        type="submit"
+        disabled={name.trim() === ""}
+      >
         Entrar
       </button>
     </form>

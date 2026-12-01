@@ -1,11 +1,18 @@
-import { useState } from 'react';
-import Layout from './components/Layout';
+import { useState } from "react";
+import Layout from "./components/Layout";
+import { AuthContext } from "./context/AuthContext";
+import { NoticesContext } from "./context/NoticesContext";
 
 // Avisos de partida (fase 3)
 const initialNotices = [
-  { id: 1, title: 'Entrega del proyecto de DWEC', date: '28/11', read: false },
-  { id: 2, title: 'Simulacro de evacuación el jueves', date: '27/11', read: false },
-  { id: 3, title: 'Nuevo horario de tutorías', date: '20/11', read: true },
+  { id: 1, title: "Entrega del proyecto de DWEC", date: "28/11", read: false },
+  {
+    id: 2,
+    title: "Simulacro de evacuación el jueves",
+    date: "27/11",
+    read: false,
+  },
+  { id: 3, title: "Nuevo horario de tutorías", date: "20/11", read: true },
 ];
 
 // REGLA DE LA ACTIVIDAD: todo el estado compartido vive aquí, en App,
@@ -27,13 +34,17 @@ export default function App() {
   const unreadCount = notices.filter((n) => !n.read).length;
 
   return (
-    <Layout
-      user={user}
-      login={login}
-      logout={logout}
-      notices={notices}
-      markAsRead={markAsRead}
-      unreadCount={unreadCount}
-    />
+    <AuthContext value={{ user, login, logout }}>
+      <NoticesContext value={{ notices, markAsRead, unreadCount }}>
+        <Layout
+          user={user}
+          login={login}
+          logout={logout}
+          notices={notices}
+          markAsRead={markAsRead}
+          unreadCount={unreadCount}
+        />
+      </NoticesContext>
+    </AuthContext>
   );
 }

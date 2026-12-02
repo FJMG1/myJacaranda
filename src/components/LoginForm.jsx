@@ -1,11 +1,12 @@
 import { useContext, useState } from "react";
+import { AuthContext } from "../context/AuthContext";
 
 export default function LoginForm() {
   // Estado local: lo que se teclea no le interesa a nadie más
+  const { login } = useContext(AuthContext);
   const [name, setName] = useState("");
   const [role, setRole] = useState("alumno");
   const [group, setGroup] = useState("1.º DAW");
-  const { login } = useContext(AudioContext);
   const handleSubmit = (e) => {
     e.preventDefault();
     if (name.trim() === "") return;

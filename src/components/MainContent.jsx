@@ -6,14 +6,14 @@ import { NoticesContext } from '../context/NoticesContext';
 
 // Usa user para decidir qué vista pintar; login, notices y markAsRead solo los reenvía.
 export default function MainContent() {
-  const {user, login} = useContext(AuthContext);
-  const {notices, markAsRead} = useContext(NoticesContext);
+  const {user} = useContext(AuthContext);
+  
   return (
     <main className="main">
       {user ? (
-        <Dashboard user={user} notices={notices} markAsRead={markAsRead} />
+        <Dashboard />
       ) : (
-        <LoginForm login={login} />
+        <LoginForm/>
       )}
     </main>
   );

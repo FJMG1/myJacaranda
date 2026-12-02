@@ -36,13 +36,7 @@ export default function App() {
   return (
     <AuthContext value={{ user, login, logout }}>
       <NoticesContext value={{ notices, markAsRead, unreadCount }}>
-        <Layout
-          user={user}
-          login={login}
-          logout={logout}
-          notices={notices}
-          markAsRead={markAsRead}
-          unreadCount={unreadCount}
+        <Layout       
         />
       </NoticesContext>
     </AuthContext>
